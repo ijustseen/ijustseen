@@ -1,54 +1,36 @@
-# Andrei Eroshenkov Portfolio
+# ijustseen
 
-## Team Name - Andrei Eroshenkov
+Frontend developer • React • React Native • Next.js • TypeScript
 
-## Members: Andrei Eroshenkov (Frontend Developer, 17 years old, studying in Gymnasium Jovan Jovanovic Znaj)
+[GitHub](https://github.com/ijustseen) · [Portfolio repo](https://github.com/ijustseen/ijustseen) · Portfolio: [ijustseen.vercel.app](https://ijustseen.vercel.app) · Telegram: [@andr_ewtf](https://t.me/andr_ewtf) · LinkedIn: [andrei-eroshenkov](https://www.linkedin.com/in/andrei-eroshenkov/)
 
-## Description of the portfolio
+---
 
-Welcome to my developer portfolio! I'm Andrei Eroshenkov, a 17-year-old frontend developer currently studying at Gymnasium Jovan Jovanovic Znaj. This portfolio showcases my skills, projects, and passion for building modern web applications.
+## About
 
-Key Features:
+I build clean, fast, and polished user interfaces. I enjoy animations and small interactions that improve UX — without sacrificing performance.
 
-- Interactive Skills Section: Explore my technical expertise with detailed skill cards and categories
-- Project Showcase: Discover my completed projects with live demos and technical details
-- Modern UI/UX: Enjoy smooth animations and responsive design
-- Contact Options: Multiple ways to connect and collaborate
+## Tech
 
-Technologies Used:
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![React Native](https://img.shields.io/badge/React%20Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
-- Next.js for server-side rendering and routing
-- TypeScript for type-safe development
-- Tailwind CSS for utility-first styling
-- Framer Motion for animations
-- React Icons for beautiful vector icons
+## Featured
 
-This portfolio is not just a showcase of my work, but also a reflection of my dedication to clean code, user experience, and continuous learning. I'm always excited to take on new challenges and collaborate on innovative projects!
+- Portfolio: [ijustseen.vercel.app](https://ijustseen.vercel.app)
+- Projects: (add 2–4 pinned repos here)
 
-## Tools and technologies used
+## This repository
 
-### Core Technologies:
+This repository contains the source code for my portfolio website.
 
-- **Next.js**: Framework for server-side rendering and routing
-- **TypeScript**: For type-safe development
-- **Framer Motion**: Animation library for smooth transitions
-- **React Icons**: Comprehensive icon library
+## Stats
 
-### Development Tools:
+![GitHub stats](https://github-readme-stats.vercel.app/api?username=ijustseen&show_icons=true&hide_title=true)
+![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=ijustseen&layout=compact)
 
-- **VSCode**: Primary code editor
-- **Git & GitHub**: Version control and collaboration
-- **ESLint & Prettier**: Code linting and formatting
-- **npm**: Package management
+## Contact
 
-### Additional Libraries:
-
-- **React Hook Form**: Form management
-- **React Intersection Observer**: Scroll animations
-- **React Spring**: Advanced animations
-- **Sass**: CSS preprocessor for complex styles
-
-### Deployment:
-
-- **Vercel**: Hosting and continuous deployment
-- **GitHub Actions**: CI/CD pipeline
+If you want to propose an idea/fix/collaboration — open an Issue or a Pull Request.
