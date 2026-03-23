@@ -8,7 +8,11 @@ Frontend developer • React • React Native • Next.js • TypeScript
 
 ## About
 
-I build clean, fast, and polished user interfaces. I enjoy animations and small interactions that improve UX — without sacrificing performance.
+Frontend developer focused on building clean, fast, and user-centered interfaces.
+
+I care about product thinking as much as code — turning ideas into real, usable experiences. Currently working on Learn&Share, a platform for skill exchange.
+
+Always improving, shipping, and learning what actually matters.
 
 ## Tech
 
@@ -20,16 +24,16 @@ I build clean, fast, and polished user interfaces. I enjoy animations and small 
 ## Featured
 
 - Portfolio: [ijustseen.vercel.app](https://ijustseen.vercel.app)
-- Projects: (add 2–4 pinned repos here)
+- Projects:
+  - Intruct - `AI powered app that allows users to create courses from any study material`
+  - Learn&Share - `Peer-to-peer platform for skills exchange`
+  - DocTalkie - `An AI assistant which can be easily integrated into any React website`
+  - NPMTok - `TikTok, but with npm packages instead`
+  - Card Flasher - `A small tool generating flash cards, which can help you to learn English`
 
 ## This repository
 
 This repository contains the source code for my portfolio website.
-
-## Stats
-
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=ijustseen&show_icons=true&hide_title=true)
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=ijustseen&layout=compact)
 
 ## Contact
 
