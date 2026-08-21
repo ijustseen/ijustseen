@@ -1,0 +1,126 @@
+.list {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.cardReveal {
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.photoCard {
+  justify-content: flex-end;
+}
+
+.bgPhoto {
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.42) saturate(0.85);
+}
+
+.photoShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 10, 8, 0.28) 0%,
+    rgba(9, 10, 8, 0.45) 38%,
+    rgba(9, 10, 8, 0.88) 100%
+  );
+}
+
+.logoWrap {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 180px;
+  padding: 36px 28px 8px;
+  background: #f3efe6;
+}
+
+.logo {
+  width: min(280px, 78%);
+  height: auto;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  padding: 28px 24px;
+}
+
+.status {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.photoCard .status {
+  background: rgba(9, 10, 8, 0.55);
+  border-color: rgba(243, 240, 231, 0.18);
+  color: var(--fg);
+}
+
+.incoming {
+  background: var(--signal);
+  color: var(--signal-ink);
+  border-color: var(--signal);
+}
+
+.period {
+  color: var(--fg-dim);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.card h3 {
+  margin-top: 8px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.program {
+  margin-top: 8px;
+  color: var(--warm);
+  font-weight: 600;
+}
+
+.detail {
+  margin-top: 14px;
+  max-width: 46ch;
+  color: var(--fg-dim);
+}
+
+.photoCard .detail {
+  color: rgba(243, 240, 231, 0.82);
+}
+
+@media (min-width: 800px) {
+  .list {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+  }
+}

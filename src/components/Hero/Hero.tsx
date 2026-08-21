@@ -1,53 +1,57 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+import { hero, nowItems, person } from '@/content/site';
+import Reveal from '@/components/Reveal/Reveal';
 import styles from './Hero.module.scss';
 
 const Hero = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 } // Меньший порог для Hero, так как он обычно первый на странице
-    );
-
-    const currentRef = containerRef.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, []);
-
   return (
-    <section
-      id="hero"
-      className={`section ${styles.hero} ${isVisible ? styles.visible : ''}`}
-      ref={containerRef}
-    >
-      {/* Фоновые анимированные фигуры удалены */}
+    <section id="top" className={styles.hero}>
+      <div className={`container ${styles.grid}`}>
+        <Reveal className={styles.copy}>
+          <p className={styles.kicker}>{hero.kicker}</p>
+          <h1 className={styles.name}>
+            <span>{person.firstName}</span>
+            <span>{person.lastName}</span>
+          </h1>
+          <p className={styles.role}>{person.role}</p>
+          <p className={styles.lead}>{hero.lead}</p>
 
-      {/* Основной контент */}
-      <div className={`${styles.contentContainer} ${isVisible ? styles.visible : ''}`}>
-        <h1 className={styles.title}>
-          <span className={styles.nameSpan}>Andrei</span>
-          <span className={styles.surnameSpan}>Eroshenkov</span>
-        </h1>
-        <p className={styles.subtitle}>Junior Full-Stack Web Developer</p>
-      </div>
+          <div className={styles.cta}>
+            <a className="btn btn-primary" href={`mailto:${person.email}`}>
+              Write me
+            </a>
+            <a className="btn btn-ghost" href={person.cvUrl} download>
+              Download CV
+            </a>
+          </div>
+        </Reveal>
 
-      <div className={styles.scrollHint}>
-        <span>↓ Scroll Down ↓</span>
+        <Reveal delay={0.12} className={styles.aside}>
+          <div className={styles.photoWrap}>
+            <Image
+              src={person.photo}
+              alt={`${person.name}, ${person.role}`}
+              width={520}
+              height={640}
+              className={styles.photo}
+              priority
+            />
+            <div className={styles.photoMeta}>
+              <p>
+                {person.locationNow}
+                <br />→ {person.locationNext}, {person.moveWhen}
+              </p>
+            </div>
+          </div>
+
+          <ul className={styles.now}>
+            {nowItems.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

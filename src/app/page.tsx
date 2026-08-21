@@ -1,29 +1,28 @@
-"use client"; // Добавляем директиву, так как будем использовать хуки для индикатора
-
-import React from 'react';
+import Header from '@/components/Header/Header';
 import Hero from '@/components/Hero/Hero';
-import About from '@/components/About/About';
-import Skills from '@/components/Skills/Skills';
-import Projects from '@/components/Projects/Projects';
+import Experience from '@/components/Experience/Experience';
+import Work from '@/components/Work/Work';
+import Stack from '@/components/Stack/Stack';
+import Education from '@/components/Education/Education';
 import Contact from '@/components/Contact/Contact';
-import ScrollIndicator from '@/components/ScrollIndicator/ScrollIndicator';
-import { useSectionObserver } from '@/hooks/useSectionObserver';
-import { SECTIONS } from '@/constants/sections';
+import Footer from '@/components/Footer/Footer';
 
 export default function Home() {
-  const { containerRef, currentSectionIndex } = useSectionObserver(SECTIONS);
-
   return (
-    <div ref={containerRef} className="page-container">
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-      <ScrollIndicator
-        sections={SECTIONS}
-        currentSectionIndex={currentSectionIndex}
-      />
-    </div>
+    <>
+      <a className="skip-link" href="#experience">
+        Skip to content
+      </a>
+      <Header />
+      <main>
+        <Hero />
+        <Experience />
+        <Work />
+        <Stack />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
