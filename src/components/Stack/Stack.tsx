@@ -36,8 +36,19 @@ const Stack = () => {
             <ul>
               {spokenLanguages.map(language => (
                 <li key={language.name}>
-                  <strong>{language.name}</strong>
-                  <span>{language.level}</span>
+                  <div className={styles.langTop}>
+                    <strong>{language.name}</strong>
+                    <span className={styles.langLevel}>{language.level}</span>
+                  </div>
+                  <em>{language.note}</em>
+                  <span className={styles.meter} aria-label={`${language.score} of 5`}>
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <span
+                        key={`${language.name}-${index}`}
+                        className={index < language.score ? styles.meterOn : styles.meterOff}
+                      />
+                    ))}
+                  </span>
                 </li>
               ))}
             </ul>

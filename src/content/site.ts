@@ -216,10 +216,10 @@ export const skillGroups = [
 ] as const;
 
 export const spokenLanguages = [
-  { name: 'Russian', level: 'Native' },
-  { name: 'Serbian', level: 'Spoken' },
-  { name: 'English', level: 'C1 · IELTS Academic 7.0' },
-  { name: 'German', level: 'Just started' },
+  { name: 'Russian', level: 'Native', note: 'Home language', score: 5 },
+  { name: 'Serbian', level: 'Spoken', note: 'School & daily life', score: 4 },
+  { name: 'English', level: 'C1', note: 'IELTS Academic 7.0', score: 4 },
+  { name: 'German', level: 'Started', note: 'Learning for Austria', score: 1 },
 ] as const;
 
 export interface EducationItem {

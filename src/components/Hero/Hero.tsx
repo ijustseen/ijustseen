@@ -33,9 +33,10 @@ const Hero = () => {
             <Image
               src={person.photo}
               alt={`${person.name}, ${person.role}`}
-              width={520}
-              height={640}
+              fill
+              sizes="(max-width: 900px) 92vw, 400px"
               className={styles.photo}
+              style={{ objectFit: 'cover', objectPosition: 'center top' }}
               priority
             />
             <div className={styles.photoMeta}>

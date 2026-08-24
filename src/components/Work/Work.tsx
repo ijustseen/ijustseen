@@ -82,18 +82,22 @@ const Work = () => {
                   />
                 </div>
 
-                <div className={styles.visual}>
+                <div
+                  className={`${styles.visual} ${
+                    project.image
+                      ? project.image.orientation === 'portrait'
+                        ? styles.visualPortrait
+                        : styles.visualLandscape
+                      : styles.visualFallback
+                  }`}
+                >
                   {project.image ? (
                     <Image
                       src={project.image.src}
                       alt={project.image.alt}
-                      width={project.image.orientation === 'landscape' ? 1200 : 390}
-                      height={project.image.orientation === 'landscape' ? 750 : 780}
-                      className={
-                        project.image.orientation === 'landscape'
-                          ? styles.shotLandscape
-                          : styles.shot
-                      }
+                      fill
+                      sizes="(max-width: 900px) 90vw, 420px"
+                      className={styles.shot}
                     />
                   ) : (
                     <div className={styles.fallback}>

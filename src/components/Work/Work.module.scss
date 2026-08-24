@@ -81,29 +81,35 @@
 }
 
 .visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.visualLandscape {
+  aspect-ratio: 16 / 10;
+  align-self: center;
+}
+
+.visualPortrait {
+  aspect-ratio: 9 / 16;
+  width: min(240px, 58%);
+  max-height: 420px;
+  justify-self: center;
+}
+
+.visualFallback {
   display: grid;
   place-items: center;
   min-height: 280px;
-  overflow: hidden;
   border-radius: 20px;
   background:
     radial-gradient(circle at 30% 20%, rgba(200, 255, 61, 0.08), transparent 40%), #0d0f0b;
 }
 
 .shot {
-  width: min(220px, 58%);
-  height: auto;
-  border-radius: 18px;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
-}
-
-.shotLandscape {
-  width: 92%;
-  height: auto;
-  border-radius: 14px;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  object-fit: cover;
+  object-position: center top;
 }
 
 .fallback {
