@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 380px;
+  min-height: 280px;
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--bg-elevated);
@@ -45,8 +45,8 @@
   display: grid;
   place-items: center;
   flex: 1;
-  min-height: 180px;
-  padding: 36px 28px 8px;
+  min-height: 140px;
+  padding: 28px 20px 8px;
   background: #f3efe6;
 }
 
@@ -58,7 +58,7 @@
 .body {
   position: relative;
   z-index: 1;
-  padding: 28px 24px;
+  padding: 22px 18px;
 }
 
 .status {
@@ -97,9 +97,10 @@
 .card h3 {
   margin-top: 8px;
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.25rem, 5.4vw, 2rem);
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.18;
+  overflow-wrap: break-word;
 }
 
 .program {
@@ -122,5 +123,18 @@
   .list {
     grid-template-columns: 1.05fr 0.95fr;
     align-items: stretch;
+  }
+
+  .card {
+    min-height: 380px;
+  }
+
+  .logoWrap {
+    min-height: 180px;
+    padding: 36px 28px 8px;
+  }
+
+  .body {
+    padding: 28px 24px;
   }
 }

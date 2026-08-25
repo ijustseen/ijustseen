@@ -1,28 +1,31 @@
 .hero {
-  padding: 32px 0 40px;
+  padding: 20px 0 28px;
 }
 
 .grid {
   display: grid;
-  gap: 32px;
+  gap: 28px;
 }
 
 .kicker {
   color: var(--signal);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
   text-transform: uppercase;
+  max-width: 100%;
 }
 
 .name {
-  margin-top: 12px;
+  margin-top: 10px;
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(3rem, 10vw, 6.4rem);
+  font-size: clamp(2.2rem, 1.05rem + 7.4vw, 6.4rem);
   font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.88;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  overflow-wrap: anywhere;
 
   span {
     display: block;
@@ -48,6 +51,17 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 22px;
+}
+
+@media (max-width: 479px) {
+  .cta {
+    display: grid;
+    width: 100%;
+
+    :global(.btn) {
+      width: 100%;
+    }
+  }
 }
 
 .aside {
@@ -121,9 +135,21 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100svh - var(--header-h));
+    min-height: calc(100svh - var(--header-h) - var(--safe-top));
     padding: 20px 0 28px;
     box-sizing: border-box;
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+
+  .name {
+    margin-top: 12px;
+    letter-spacing: -0.06em;
+    line-height: 0.88;
+    overflow-wrap: normal;
   }
 
   .grid {

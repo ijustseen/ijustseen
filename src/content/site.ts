@@ -1,7 +1,10 @@
+export const siteUrl = 'https://ijustseen.vercel.app';
+
 export const person = {
   name: 'Andrei Eroshenkov',
   firstName: 'Andrei',
   lastName: 'Eroshenkov',
+  alternateNames: ['ijustseen', 'Андрей Ерошенков'] as const,
   role: 'Full-stack developer',
   age: 18,
   locationNow: 'Novi Sad, Serbia',
@@ -33,6 +36,12 @@ export const hero = {
   kicker: 'Relocating to Linz · September 2026',
   headline: 'Shipped products. Real teams. Next stop: AI in Austria.',
   lead: 'Full-stack developer with a Levi9 internship and two Regional App Challenge awards. I like automating my own problems — housing search, flashcards, course building — then turning that into a product. Incoming BSc in Artificial Intelligence at JKU Linz.',
+} as const;
+
+export const seo = {
+  title: 'Andrei Eroshenkov — Full-stack developer',
+  description:
+    'Andrei Eroshenkov (ijustseen) — full-stack developer. Levi9 intern, Regional App Challenge winner. Next.js, TypeScript, React Native. Incoming BSc AI at JKU Linz. Open to internships in Austria.',
 } as const;
 
 export const nowItems = [

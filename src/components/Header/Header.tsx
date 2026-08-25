@@ -30,6 +30,7 @@ const Header = () => {
             className={styles.menuButton}
             aria-expanded={open}
             aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen(value => !value)}
           >
             {open ? 'Close' : 'Menu'}

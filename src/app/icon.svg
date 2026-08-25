@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AE">
+  <rect width="32" height="32" rx="8" fill="#f3f0e7"/>
+  <path
+    fill="#090a08"
+    fill-rule="evenodd"
+    d="M10.9 8.3 16.35 23.7h-2.45l-1.08-3.2H8.1l-1.08 3.2H4.58L10.03 8.3h.87Zm.03 5.55-1.58 4.65h3.16L10.93 13.85Z"
+  />
+  <path fill="#090a08" d="M18.2 8.3h8.85v2.4H20.6v3.15h5.7v2.35H20.6v3.1h6.7v2.4H18.2z"/>
+</svg>

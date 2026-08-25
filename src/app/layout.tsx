@@ -1,5 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, Instrument_Sans, Syne } from 'next/font/google';
+import JsonLd from '@/components/JsonLd/JsonLd';
+import { person, seo, siteUrl } from '@/content/site';
 import './globals.scss';
 
 const display = Syne({
@@ -22,25 +24,75 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Andrei Eroshenkov — Full-stack developer',
-  description:
-    'Open to internships and collaborations. Levi9 intern, Regional App Challenge winner, incoming BSc AI at JKU Linz. Relocating to Austria in September 2026.',
-  authors: [{ name: 'Andrei Eroshenkov', url: 'https://github.com/ijustseen' }],
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: seo.title,
+    template: '%s · Andrei Eroshenkov',
+  },
+  description: seo.description,
+  applicationName: person.name,
   keywords: [
     'Andrei Eroshenkov',
+    'Андрей Ерошенков',
+    'ijustseen',
     'full-stack developer',
     'open to work',
     'JKU Linz',
-    'React Native',
-    'Next.js',
+    'Artificial Intelligence',
+    'Linz',
+    'Austria',
     'internship',
+    'Next.js',
+    'TypeScript',
+    'React Native',
+    'Supabase',
+    'Levi9',
+    'Regional App Challenge',
+    'Novi Sad',
   ],
-  openGraph: {
-    title: 'Andrei Eroshenkov — Full-stack developer',
-    description:
-      'Practical experience at Levi9 and awarded hackathon products. Incoming AI bachelor at JKU Linz.',
-    type: 'website',
+  authors: [{ name: person.name, url: person.githubUrl }],
+  creator: person.name,
+  publisher: person.name,
+  category: 'technology',
+  alternates: {
+    canonical: '/',
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  openGraph: {
+    type: 'profile',
+    url: siteUrl,
+    siteName: person.name,
+    title: seo.title,
+    description: seo.description,
+    locale: 'en_US',
+    firstName: person.firstName,
+    lastName: person.lastName,
+    username: person.github,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: seo.title,
+    description: seo.description,
+    creator: `@${person.twitter}`,
+    site: `@${person.twitter}`,
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#090a08',
 };
 
 export default function RootLayout({
@@ -50,7 +102,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <JsonLd />
+        {children}
+      </body>
     </html>
   );
 }

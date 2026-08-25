@@ -5,7 +5,7 @@
 }
 
 .group {
-  padding: 24px;
+  padding: 18px;
   border: 1px solid var(--line);
   border-radius: 22px;
   background: var(--bg-elevated);
@@ -50,9 +50,9 @@
   li {
     display: grid;
     gap: 8px;
-    padding: 20px;
+    padding: 16px;
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 20px;
     background: var(--bg-elevated);
   }
 
@@ -118,6 +118,10 @@
 @media (min-width: 800px) {
   .groups {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .group {
+    padding: 24px;
   }
 }
 

@@ -11,7 +11,8 @@ const Stack = () => {
           <h2 className="section-title">What I actually use</h2>
           <p className="section-lead">
             Languages and tools from shipped work, not a wishlist. C# from Levi9, mobile from
-            hackathon products, Next.js and Supabase from DocTalkie.
+            hackathon products. Next.js and Supabase come from my own learning across a lot of
+            shipped projects — not from one small app.
           </p>
         </Reveal>
 
