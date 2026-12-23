@@ -1,58 +1,70 @@
-'use client';
-
 import Image from 'next/image';
-import { hero, nowItems, person } from '@/content/site';
-import Reveal from '@/components/Reveal/Reveal';
+import { FaGithub, FaLinkedin, FaTelegram } from 'react-icons/fa6';
+import { LuArrowDown, LuDownload, LuMapPin } from 'react-icons/lu';
+import { availability, hero, location, person } from '@/content/site';
 import styles from './Hero.module.scss';
 
 const Hero = () => {
   return (
-    <section id="top" className={styles.hero}>
+    <section id="top">
       <div className={`container ${styles.grid}`}>
-        <Reveal className={styles.copy}>
-          <p className={styles.kicker}>{hero.kicker}</p>
+        <div>
+          <div className={styles.meta}>
+            <span className={styles.available}>{availability.status}</span>
+            <span>
+              <LuMapPin aria-hidden="true" />
+              {location}
+            </span>
+          </div>
           <h1 className={styles.name}>
-            <span>{person.firstName}</span>
-            <span>{person.lastName}</span>
+            {person.firstName} <span>{person.lastName}</span>
           </h1>
           <p className={styles.role}>{person.role}</p>
           <p className={styles.lead}>{hero.lead}</p>
-
-          <div className={styles.cta}>
-            <a className="btn btn-primary" href={`mailto:${person.email}`}>
-              Write me
+          <div className={styles.actions}>
+            <a className="btn btn-primary" href="#work">
+              View projects <LuArrowDown aria-hidden="true" />
             </a>
             <a className="btn btn-ghost" href={person.cvUrl} download>
-              Download CV
+              Download CV <LuDownload aria-hidden="true" />
             </a>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.12} className={styles.aside}>
-          <div className={styles.photoWrap}>
-            <Image
-              src={person.photo}
-              alt={`${person.name}, ${person.role}`}
-              fill
-              sizes="(max-width: 900px) 92vw, 400px"
-              className={styles.photo}
-              style={{ objectFit: 'cover', objectPosition: 'center top' }}
-              priority
-            />
-            <div className={styles.photoMeta}>
-              <p>
-                {person.locationNow}
-                <br />→ {person.locationNext}, {person.moveWhen}
-              </p>
+            <div className={styles.socials}>
+              <a
+                href={person.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href={person.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href={person.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+              >
+                <FaTelegram />
+              </a>
             </div>
           </div>
-
-          <ul className={styles.now}>
-            {nowItems.map(item => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Reveal>
+        </div>
+        <div className={styles.portrait}>
+          <Image
+            src={person.photo}
+            alt={person.name}
+            fill
+            preload
+            sizes="(max-width: 440px) 64vw, (max-width: 800px) 282px, (max-width: 1240px) 35vw, 432px"
+          />
+        </div>
       </div>
     </section>
   );

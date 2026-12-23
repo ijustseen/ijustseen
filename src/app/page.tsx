@@ -10,7 +10,7 @@ import Footer from '@/components/Footer/Footer';
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#experience">
+      <a className="skip-link" href="#top">
         Skip to content
       </a>
       <Header />

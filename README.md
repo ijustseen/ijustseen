@@ -1,40 +1,46 @@
-# ijustseen
+[![Andrei Eroshenkov · Full-stack developer in Linz, Austria](./public/profile-banner.svg)](https://ijustseen.vercel.app/)
 
-Frontend developer • React • React Native • Next.js • TypeScript
+I study **Artificial Intelligence at Johannes Kepler University Linz** and build web and mobile apps. When I needed a flat near campus, I started mapping listings. That map became [StudiWohnkarte](https://studiwohnkarte.intruct.com/), a housing search tool for students across Austria.
 
-[GitHub](https://github.com/ijustseen) · [Portfolio repo](https://github.com/ijustseen/ijustseen) · Portfolio: [ijustseen.vercel.app](https://ijustseen.vercel.app) · Telegram: [@andr_ewtf](https://t.me/andr_ewtf) · LinkedIn: [andrei-eroshenkov](https://www.linkedin.com/in/andrei-eroshenkov/)
+I’m open to internships, working student positions and freelance projects in Austria or remotely.
 
----
+[Portfolio](https://ijustseen.vercel.app/) · [CV (PDF)](./public/cv.pdf) · [Email](mailto:anordgame@gmail.com) · [LinkedIn](https://www.linkedin.com/in/andrei-eroshenkov/) · [Telegram](https://t.me/andr_ewtf)
 
-## About
+## Selected projects
 
-Frontend developer focused on building clean, fast, and user-centered interfaces.
+- **[Take Your Stream Chat](https://github.com/ijustseen/take-your-minestream)** · **60,000+ downloads** · [Modrinth](https://modrinth.com/mod/take-your-stream-chat)<br>
+  My Java and Fabric mod lets streamers read Twitch, YouTube, Kick and TikTok chat inside Minecraft.
+- **[StudiWohnkarte](https://github.com/ijustseen/wilhaben-property-map)** · [Live map](https://studiwohnkarte.intruct.com/)<br>
+  Filter apartments by price, compare locations and save flats near campus. Built with Next.js and TypeScript.
+- **[Intruct](https://github.com/Intruct-Dev-Team/intruct-app)** · React Native, Go, n8n<br>
+  I took the lead on architecture and organized development for our AI course builder. We received the **Power of Innovation** award at Regional App Challenge 9.
+- **[Learn&Share](https://github.com/ijustseen/learn-share-app)** · React Native, Go, LiveKit<br>
+  I chose the architecture and coordinated the team’s work on our live mentoring app. We won the **Serbian and regional finals** of Regional App Challenge 8.
+- **[DocTalkie](https://github.com/ijustseen/doctalkie-next)** · [Live demo](https://doctalkie-next.vercel.app/)<br>
+  Add a chat widget that answers questions using your project documentation. Built with Next.js and Supabase.
 
-I care about product thinking as much as code — turning ideas into real, usable experiences. Currently working on Learn&Share, a platform for skill exchange.
+## Experience and community
 
-Always improving, shipping, and learning what actually matters.
+- **GDG Linz DevFest** · November 26, 2026 · I volunteered on the Rooms & Runners team. [Team photo](./public/devfest-linz-2026.jpg) by Eduard Bizgu.
+- **Levi9** · July 2025 · I worked on a C# project with other interns and learned how our mentors planned work and reviewed code using Git.
 
-## Tech
+## Tools I use
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![React Native](https://img.shields.io/badge/React%20Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+- **Web and mobile** · TypeScript, JavaScript, React, Next.js, React Native
+- **Backend and data** · Go, C#, .NET, Python, Java, SQL, Supabase
+- **Realtime and automation** · LiveKit, n8n
 
-## Featured
+I speak Russian (native), Serbian (C1) and English (C1, IELTS Academic 7.0). I’m learning German.
 
-- Portfolio: [ijustseen.vercel.app](https://ijustseen.vercel.app)
-- Projects:
-  - Intruct - `AI powered app that allows users to create courses from any study material`
-  - Learn&Share - `Peer-to-peer platform for skills exchange`
-  - DocTalkie - `An AI assistant which can be easily integrated into any React website`
-  - NPMTok - `TikTok, but with npm packages instead`
-  - Card Flasher - `A small tool generating flash cards, which can help you to learn English`
+<details>
+<summary>About this repository</summary>
 
-## This repository
+This repository also powers [my portfolio](https://ijustseen.vercel.app/). It uses the Next.js App Router, TypeScript and Sass modules.
 
-This repository contains the source code for my portfolio website.
+Run `npm ci` and `npm run dev` for local development. Use `npm run lint` and `npm run build` to check changes.
 
-## Contact
+[Site content](./src/content/site.ts) · [Page components](./src/components) · [Public assets](./public)
 
-If you want to propose an idea/fix/collaboration — open an Issue or a Pull Request.
+The portfolio uses [Kepler Hall und TNF-Turm in Linz (1)](https://commons.wikimedia.org/wiki/File:Kepler_Hall_und_TNF-Turm_in_Linz_1.jpg) by Christoph Waghubinger (Lewenstein), via Wikimedia Commons. The photo is resized and cropped for display under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+</details>

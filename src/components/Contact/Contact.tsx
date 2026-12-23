@@ -1,60 +1,42 @@
+import { FaGithub, FaLinkedin, FaTelegram } from 'react-icons/fa6';
+import { LuArrowUpRight, LuDownload } from 'react-icons/lu';
 import { availability, contacts, person } from '@/content/site';
-import Reveal from '@/components/Reveal/Reveal';
+import CopyEmail from './CopyEmail';
 import styles from './Contact.module.scss';
 
-const Contact = () => {
-  return (
-    <section id="contact" className="section">
-      <div className="container">
-        <Reveal>
-          <p className="section-kicker">05 — Contact</p>
-          <h2 className="section-title">If you have a seat, I can start building.</h2>
-          <p className="section-lead">{availability.note}</p>
-        </Reveal>
+const icons = { github: FaGithub, linkedin: FaLinkedin, telegram: FaTelegram };
 
-        <Reveal>
-          <div className={styles.banner}>
-            <div>
-              <p>
-                {availability.lookingFor.join(' · ')}
-                <br />
-                {person.locationNow} → {person.locationNext}
-              </p>
-            </div>
-            <div className={styles.actions}>
-              <a className="btn btn-primary" href={`mailto:${person.email}`}>
-                {person.email}
-              </a>
-              <a className="btn btn-ghost" href={person.cvUrl} download>
-                Download CV
-              </a>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className={styles.grid}>
-          {contacts.map((contact, index) => (
-            <Reveal key={contact.id} delay={index * 0.04}>
-              <a
-                href={contact.href}
-                className={styles.card}
-                target={contact.id === 'email' || contact.id === 'phone' ? undefined : '_blank'}
-                rel={
-                  contact.id === 'email' || contact.id === 'phone'
-                    ? undefined
-                    : 'noopener noreferrer'
-                }
-              >
-                <span>{contact.label}</span>
-                <strong>{contact.value}</strong>
-                <em>{contact.note}</em>
-              </a>
-            </Reveal>
-          ))}
+const Contact = () => (
+  <section id="contact" className={`section ${styles.contact}`}>
+    <div className={`container ${styles.grid}`}>
+      <div>
+        <h2 className="section-title">Get in touch</h2>
+        <p className={styles.note}>{availability.note}</p>
+        <div className={styles.email}>
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+          <CopyEmail />
         </div>
+        <a className="btn btn-ghost" href={person.cvUrl} download>
+          Download CV <LuDownload aria-hidden="true" />
+        </a>
       </div>
-    </section>
-  );
-};
+      <ul className={styles.links}>
+        {contacts.map(contact => {
+          const Icon = icons[contact.id];
+          return (
+            <li key={contact.id}>
+              <a href={contact.href} target="_blank" rel="noopener noreferrer">
+                <Icon aria-hidden="true" />
+                {contact.label}
+                <span>{contact.value}</span>
+                <LuArrowUpRight aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Contact;

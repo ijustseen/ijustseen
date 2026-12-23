@@ -1,140 +1,52 @@
 .list {
   display: grid;
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.cardReveal {
-  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 280px;
+  background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--bg-elevated);
+  border-radius: 20px;
   overflow: hidden;
 }
 
-.photoCard {
-  justify-content: flex-end;
+.visual {
+  position: relative;
+  aspect-ratio: 2.35;
 }
 
-.bgPhoto {
-  object-fit: cover;
-  object-position: center 42%;
-  filter: brightness(0.42) saturate(0.85);
-}
-
-.photoShade {
+.credit {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 10, 8, 0.28) 0%,
-    rgba(9, 10, 8, 0.45) 38%,
-    rgba(9, 10, 8, 0.88) 100%
-  );
-}
+  right: 0;
+  bottom: 0;
+  padding: 5px 10px;
+  border-top-left-radius: 8px;
+  color: #fff;
+  background: #090a08d9;
+  font-size: 0.75rem;
 
-.logoWrap {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 140px;
-  padding: 28px 20px 8px;
-  background: #f3efe6;
-}
-
-.logo {
-  width: min(280px, 78%);
-  height: auto;
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+  }
 }
 
 .body {
-  position: relative;
-  z-index: 1;
-  padding: 22px 18px;
+  padding: clamp(20px, 2.2vw, 30px);
 }
-
-.status {
-  display: inline-flex;
-  margin-bottom: 18px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--bg-soft);
-  color: var(--fg-dim);
-  border: 1px solid var(--line);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.photoCard .status {
-  background: rgba(9, 10, 8, 0.55);
-  border-color: rgba(243, 240, 231, 0.18);
-  color: var(--fg);
-}
-
-.incoming {
-  background: var(--signal);
-  color: var(--signal-ink);
-  border-color: var(--signal);
-}
-
 .period {
-  color: var(--fg-dim);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.78rem;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
-
-.card h3 {
-  margin-top: 8px;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.25rem, 5.4vw, 2rem);
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  overflow-wrap: break-word;
-}
-
 .program {
-  margin-top: 8px;
-  color: var(--warm);
-  font-weight: 600;
+  margin-top: 7px;
+  color: var(--accent);
 }
 
-.detail {
-  margin-top: 14px;
-  max-width: 46ch;
-  color: var(--fg-dim);
-}
-
-.photoCard .detail {
-  color: rgba(243, 240, 231, 0.82);
-}
-
-@media (min-width: 800px) {
+@media (max-width: 800px) {
   .list {
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: stretch;
-  }
-
-  .card {
-    min-height: 380px;
-  }
-
-  .logoWrap {
-    min-height: 180px;
-    padding: 36px 28px 8px;
-  }
-
-  .body {
-    padding: 28px 24px;
+    grid-template-columns: 1fr;
   }
 }

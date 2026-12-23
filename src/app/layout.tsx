@@ -1,27 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Instrument_Sans, Syne } from 'next/font/google';
+import '@fontsource-variable/inter/index.css';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import { person, seo, siteUrl } from '@/content/site';
 import './globals.scss';
-
-const display = Syne({
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-  variable: '--font-display',
-});
-
-const body = Instrument_Sans({
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-  variable: '--font-body',
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-mono',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -48,7 +29,7 @@ export const metadata: Metadata = {
     'Supabase',
     'Levi9',
     'Regional App Challenge',
-    'Novi Sad',
+    'GDG Linz DevFest',
   ],
   authors: [{ name: person.name, url: person.githubUrl }],
   creator: person.name,
@@ -101,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en">
       <body>
         <JsonLd />
         {children}

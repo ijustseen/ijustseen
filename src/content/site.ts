@@ -6,13 +6,9 @@ export const person = {
   lastName: 'Eroshenkov',
   alternateNames: ['ijustseen', 'Андрей Ерошенков'] as const,
   role: 'Full-stack developer',
-  age: 18,
-  locationNow: 'Novi Sad, Serbia',
-  locationNext: 'Linz, Austria',
-  moveWhen: 'September 2026',
+  city: 'Linz',
+  country: 'Austria',
   email: 'anordgame@gmail.com',
-  phone: '+381621921089',
-  phoneDisplay: '+381 62 192 1089',
   github: 'ijustseen',
   githubUrl: 'https://github.com/ijustseen',
   linkedinUrl: 'https://www.linkedin.com/in/andrei-eroshenkov/',
@@ -20,77 +16,79 @@ export const person = {
   telegramUrl: 'https://t.me/andr_ewtf',
   twitter: 'ijustseen_you',
   twitterUrl: 'https://twitter.com/ijustseen_you',
-  discord: 'ijustseen',
-  discordUrl: 'https://discord.com/users/ijustseen',
   cvUrl: '/cv.pdf',
   photo: '/profile.jpg',
 } as const;
 
+export const location = `${person.city}, ${person.country}`;
+
 export const availability = {
   status: 'Open to work',
-  lookingFor: ['Internships', 'Working student', 'Freelance', 'Remote'],
-  note: 'Moving to Linz in September to start a BSc in Artificial Intelligence at JKU. Available now remotely, and on-site in Austria from September.',
+  note: 'I’m open to internships, working student positions and freelance projects in Austria or remotely.',
 } as const;
 
 export const hero = {
-  kicker: 'Relocating to Linz · September 2026',
-  headline: 'Shipped products. Real teams. Next stop: AI in Austria.',
-  lead: 'Full-stack developer with a Levi9 internship and two Regional App Challenge awards. I like automating my own problems — housing search, flashcards, course building — then turning that into a product. Incoming BSc in Artificial Intelligence at JKU Linz.',
+  lead: 'I study AI at JKU Linz and build web and mobile apps with TypeScript and Go. I helped lead two award-winning projects at the Regional App Challenge.',
 } as const;
 
 export const seo = {
   title: 'Andrei Eroshenkov — Full-stack developer',
   description:
-    'Andrei Eroshenkov (ijustseen) — full-stack developer. Levi9 intern, Regional App Challenge winner. Next.js, TypeScript, React Native. Incoming BSc AI at JKU Linz. Open to internships in Austria.',
+    'Full-stack developer and AI student at JKU Linz, Austria. Explore my web and mobile projects, Levi9 internship, Regional App Challenge awards and GDG Linz DevFest volunteering.',
 } as const;
-
-export const nowItems = [
-  'Graduated specialized IT gymnasium on 18 June 2026',
-  'Accepted to JKU Linz — BSc Artificial Intelligence',
-  'Moving to Austria in September',
-  'Building tools for problems I actually have',
-] as const;
 
 export interface ExperienceItem {
   id: string;
-  kind: 'work' | 'award';
+  kind: 'Internship' | 'Award' | 'Volunteering';
   org: string;
   title: string;
-  context: string;
   summary: string;
-  tags: string[];
+  date?: string;
+  photo?: { src: string; alt: string; credit: string };
+  projectId?: string;
 }
 
 export const experience: ExperienceItem[] = [
   {
-    id: 'levi9',
-    kind: 'work',
-    org: 'Levi9',
-    title: 'High School Internship',
-    context: 'Project-based · C# / Git',
+    id: 'devfest',
+    kind: 'Volunteering',
+    org: 'GDG Linz DevFest',
+    title: 'Rooms & Runners',
+    date: '2026-11-26',
+    photo: {
+      src: '/devfest-linz-2026.jpg',
+      alt: 'The volunteer team in front of the GDG Linz DevFest 2026 welcome sign',
+      credit: 'Eduard Bizgu',
+    },
     summary:
-      'Worked in a team of interns under mentor supervision. Built with C# and Git, and saw how professional software development is organized inside an IT company — planning, reviews, and delivery, not just solo coding.',
-    tags: ['C#', '.NET', 'Git', 'Team delivery'],
+      'I joined the Google Developer Groups volunteer team in Linz to help keep the conference sessions running smoothly.',
+  },
+  {
+    id: 'levi9',
+    kind: 'Internship',
+    org: 'Levi9',
+    title: 'High school intern',
+    date: '2025-07',
+    summary:
+      'I worked with a team of interns on a C# project. Our mentors guided us through planning, Git workflows and code reviews.',
   },
   {
     id: 'rac9',
-    kind: 'award',
+    kind: 'Award',
     org: 'Regional App Challenge 9',
-    title: 'Special Award — Power of Innovation',
-    context: 'Igor Osmokrović Award · Intruct',
+    title: 'Power of Innovation',
     summary:
-      'Recognized for Intruct, an AI-powered EdTech app that turns raw study material into structured courses. The jury awarded the “Power of Innovation — Igor Osmokrović” special prize.',
-    tags: ['AI', 'EdTech', 'React Native', 'Go'],
+      'Intruct, our app for turning study materials into courses, earned the Igor Osmokrović special award for innovation.',
+    projectId: 'intruct',
   },
   {
     id: 'rac8',
-    kind: 'award',
+    kind: 'Award',
     org: 'Regional App Challenge 8',
-    title: 'Winner — Serbia & Regional',
-    context: 'Serbia, Montenegro, Bosnia and Herzegovina · Learn&Share',
+    title: 'National and regional winner',
     summary:
-      'Won both the Serbian and regional finals with Learn&Share, a peer-to-peer skill-sharing app with live calls. Built and pitched a working product under hackathon constraints.',
-    tags: ['React Native', 'LiveKit', 'Go', 'Product'],
+      'We won the Serbian and regional finals with Learn&Share, a mobile app where people teach each other skills over live calls.',
+    projectId: 'learnshare',
   },
 ];
 
@@ -100,8 +98,10 @@ export interface Project {
   outcome: string;
   description: string;
   stack: string[];
-  liveUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
   githubUrl?: string;
+  downloads?: string;
   image?: {
     src: string;
     alt: string;
@@ -112,11 +112,24 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'take-your-stream-chat',
+    title: 'Take Your Stream Chat',
+    outcome: 'Minecraft mod for streamers',
+    description:
+      'I built this mod so streamers can read Twitch, YouTube, Kick and TikTok chat without leaving Minecraft. Messages appear on the HUD or as 3D cards in the game world.',
+    downloads: '60,000+',
+    stack: ['Java', 'Fabric'],
+    githubUrl: 'https://github.com/ijustseen/take-your-minestream',
+    liveUrl: 'https://modrinth.com/mod/take-your-stream-chat',
+    liveLabel: 'Modrinth',
+    featured: true,
+  },
+  {
     id: 'studiwohnkarte',
     title: 'StudiWohnkarte',
     outcome: 'Built for my own housing search in Linz',
     description:
-      'Started as a personal map while I was looking for a place in Linz. Grew into a student housing search across Austria: listings on a map, filters, saved flats, campus markers. A real problem I had, turned into a product.',
+      'I mapped apartments near JKU while looking for a place to live. Now students across Austria can filter listings, save flats and see how close they are to campus.',
     stack: ['Next.js', 'TypeScript'],
     liveUrl: 'https://studiwohnkarte.intruct.com/',
     githubUrl: 'https://github.com/ijustseen/wilhaben-property-map',
@@ -132,20 +145,18 @@ export const projects: Project[] = [
     title: 'Intruct',
     outcome: 'Special Award, Regional App Challenge 9',
     description:
-      'AI-powered EdTech app that generates structured courses from raw text using GLM 4.7. Built to turn messy study material into a learning path you can actually follow.',
+      'Intruct turns lecture notes into structured courses using GLM 4.7. I chose the app’s architecture and organized our team’s development workflow.',
     stack: ['React Native', 'TypeScript', 'Go', 'n8n'],
-    liveUrl: '',
     githubUrl: 'https://github.com/Intruct-Dev-Team/intruct-app',
     featured: true,
   },
   {
     id: 'learnshare',
     title: 'Learn&Share',
-    outcome: 'Winner, Regional App Challenge 8 (Serbia + Regional)',
+    outcome: 'Winner, Regional App Challenge 8',
     description:
-      'Mobile app for peer-to-peer skill sharing, including live calls. Mentors and learners meet in one product: discovery, sessions, and real-time communication.',
+      'We built a mobile app where people find mentors and learn over live video. I took the lead on architecture and coordinated work on the mobile app and backend.',
     stack: ['React Native', 'TypeScript', 'Go', 'LiveKit'],
-    liveUrl: '',
     githubUrl: 'https://github.com/ijustseen/learn-share-app',
     image: {
       src: '/phone-learn-and-share.jpg',
@@ -159,7 +170,7 @@ export const projects: Project[] = [
     title: 'DocTalkie',
     outcome: 'Built at a Next.js AI hackathon',
     description:
-      'A small service that drops an AI assistant — trained on your project docs — onto any website via an NPM package. Upload documentation, get a chat widget.',
+      'Upload your project documentation and install the npm package to add a chat widget that answers questions about your project.',
     stack: ['Next.js', 'Supabase', 'TypeScript'],
     liveUrl: 'https://doctalkie-next.vercel.app/',
     githubUrl: 'https://github.com/ijustseen/doctalkie-next',
@@ -174,8 +185,7 @@ export const projects: Project[] = [
     id: 'tondash',
     title: 'TonDash',
     outcome: 'Game prototype with TON integration',
-    description:
-      'Strategic board game with a short setup phase and positional play. Experiment in real-time UI and blockchain-adjacent product design.',
+    description: 'A real-time strategy board game with TON integration.',
     stack: ['Next.js', 'TON'],
     liveUrl: 'https://tondash-next.vercel.app/',
     githubUrl: 'https://github.com/ijustseen/tondash-next',
@@ -190,21 +200,13 @@ export const projects: Project[] = [
 
 export const alsoBuilt = [
   {
-    name: 'Take Your Stream Chat',
-    blurb:
-      'Live chat from Twitch, YouTube, Kick and TikTok inside the game — HUD or 3D cards. Java/Fabric, ~12.7k downloads on Modrinth.',
-    githubUrl: 'https://github.com/ijustseen/take-your-minestream',
-    liveUrl: 'https://modrinth.com/mod/take-your-stream-chat',
-  },
-  {
     name: 'NPMTok',
-    blurb: 'TikTok, but the feed is npm packages.',
+    blurb: 'A scrollable feed for discovering npm packages.',
     githubUrl: 'https://github.com/ijustseen/npmtok-next',
   },
   {
     name: 'Card Flasher',
-    blurb:
-      'I needed a faster way to learn English — so I built a flashcard generator instead of doing it by hand.',
+    blurb: 'I built a flashcard generator to speed up my English practice.',
     githubUrl: 'https://github.com/ijustseen/card-flasher',
   },
 ] as const;
@@ -212,7 +214,7 @@ export const alsoBuilt = [
 export const skillGroups = [
   {
     title: 'Languages',
-    items: ['C#', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
+    items: ['TypeScript', 'JavaScript', 'Go', 'C#', 'Java', 'Python', 'SQL'],
   },
   {
     title: 'Frameworks & tools',
@@ -225,10 +227,10 @@ export const skillGroups = [
 ] as const;
 
 export const spokenLanguages = [
-  { name: 'Russian', level: 'Native', note: 'Home language', score: 5 },
-  { name: 'Serbian', level: 'Spoken', note: 'School & daily life', score: 4 },
-  { name: 'English', level: 'C1', note: 'IELTS Academic 7.0', score: 4 },
-  { name: 'German', level: 'Started', note: 'Learning for Austria', score: 1 },
+  { name: 'Russian', level: 'Native', note: 'Home language' },
+  { name: 'Serbian', level: 'C1', note: 'School & daily life' },
+  { name: 'English', level: 'C1', note: 'IELTS Academic 7.0' },
+  { name: 'German', level: 'Beginner', note: 'Learning in Linz' },
 ] as const;
 
 export interface EducationItem {
@@ -236,12 +238,18 @@ export interface EducationItem {
   school: string;
   program: string;
   period: string;
-  status: string;
-  detail: string;
-  media?: {
+  status: 'Studying' | 'Graduated';
+  location: string;
+  media: {
     src: string;
     alt: string;
-    kind: 'photo' | 'logo';
+    position: string;
+    credit?: {
+      photographer: string;
+      source: string;
+      license: string;
+      licenseUrl: string;
+    };
   };
 }
 
@@ -250,73 +258,61 @@ export const education: EducationItem[] = [
     id: 'jku',
     school: 'Johannes Kepler University Linz',
     program: 'BSc Artificial Intelligence',
-    period: 'From September 2026',
-    status: 'Incoming',
-    detail:
-      'Accepted to the AI bachelor in Linz. Moving to Austria in about a month to start the program.',
+    period: '2026 – present',
+    status: 'Studying',
+    location,
     media: {
-      src: '/jku-logo.svg',
-      alt: 'Johannes Kepler University Linz logo',
-      kind: 'logo',
+      src: '/jku-campus.jpg',
+      alt: 'Kepler Hall and the TNF Tower on the Johannes Kepler University campus in Linz',
+      position: 'center 52%',
+      credit: {
+        photographer: 'Christoph Waghubinger',
+        source: 'https://commons.wikimedia.org/wiki/File:Kepler_Hall_und_TNF-Turm_in_Linz_1.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
     },
   },
   {
     id: 'zmaj',
     school: 'Gymnasium “Jovan Jovanović Zmaj”',
     program: 'Specialized IT department',
-    period: '2022 — 18 June 2026',
+    period: '2022 – 2026',
     status: 'Graduated',
-    detail:
-      'Completed the specialized IT track in Novi Sad. Combined school with internships, hackathons, and shipped side projects.',
+    location: 'Novi Sad, Serbia',
     media: {
       src: '/graduation.jpg',
       alt: 'Graduation of the specialized IT class at Gymnasium Jovan Jovanović Zmaj',
-      kind: 'photo',
+      position: 'center 22%',
     },
   },
 ];
 
 export const contacts = [
   {
-    id: 'email',
-    label: 'Email',
-    value: person.email,
-    href: `mailto:${person.email}`,
-    note: 'Best for work and internships',
-  },
-  {
-    id: 'phone',
-    label: 'Phone',
-    value: person.phoneDisplay,
-    href: `tel:${person.phone}`,
-    note: 'WhatsApp / calls',
-  },
-  {
     id: 'github',
     label: 'GitHub',
     value: person.github,
     href: person.githubUrl,
-    note: 'Code and activity',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
     value: 'andrei-eroshenkov',
     href: person.linkedinUrl,
-    note: 'Professional profile',
   },
   {
     id: 'telegram',
     label: 'Telegram',
     value: `@${person.telegram}`,
     href: person.telegramUrl,
-    note: 'Fastest reply',
   },
 ] as const;
 
 export const nav = [
+  { href: '#top', label: 'About' },
   { href: '#experience', label: 'Experience' },
-  { href: '#work', label: 'Work' },
+  { href: '#work', label: 'Projects' },
   { href: '#stack', label: 'Stack' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },

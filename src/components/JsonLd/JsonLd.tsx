@@ -1,4 +1,4 @@
-import { education, person, seo, siteUrl, skillGroups } from '@/content/site';
+import { education, location, person, seo, siteUrl, skillGroups } from '@/content/site';
 
 const JsonLd = () => {
   const skills = skillGroups.flatMap(group => group.items);
@@ -26,25 +26,33 @@ const JsonLd = () => {
         url: siteUrl,
         image: `${siteUrl}${person.photo}`,
         email: person.email,
-        telephone: person.phone,
         jobTitle: person.role,
         description: seo.description,
         knowsLanguage: ['Russian', 'Serbian', 'English', 'German'],
         knowsAbout: skills,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Novi Sad',
-          addressCountry: 'RS',
+          addressLocality: person.city,
+          addressCountry: 'AT',
         },
         homeLocation: {
           '@type': 'Place',
-          name: `${person.locationNow} → ${person.locationNext}`,
+          name: location,
         },
-        alumniOf: education.map(item => ({
-          '@type': 'EducationalOrganization',
-          name: item.school,
-          description: `${item.program}. ${item.status}`,
-        })),
+        affiliation: education
+          .filter(item => item.status === 'Studying')
+          .map(item => ({
+            '@type': 'EducationalOrganization',
+            name: item.school,
+            description: item.program,
+          })),
+        alumniOf: education
+          .filter(item => item.status === 'Graduated')
+          .map(item => ({
+            '@type': 'EducationalOrganization',
+            name: item.school,
+            description: `${item.program}. ${item.status}`,
+          })),
         sameAs: [person.githubUrl, person.linkedinUrl, person.twitterUrl, person.telegramUrl],
       },
       {

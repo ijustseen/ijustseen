@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
+import Monogram from '@/components/Monogram';
 import { brand } from '@/lib/brand-icon';
-import { availability, person, seo } from '@/content/site';
+import { availability, location, person, seo, siteUrl } from '@/content/site';
 
 export const alt = seo.title;
 export const size = { width: 1200, height: 630 };
@@ -8,106 +9,74 @@ export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        ...size,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: 72,
+        backgroundColor: brand.ink,
+        backgroundImage: 'radial-gradient(circle at 84% 50%, #3d5121, #182010 30%, #090a08 68%)',
+        color: brand.cream,
+        fontSize: 26,
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <Monogram width={56} color={brand.signal} />
+        {new URL(siteUrl).host}
+      </div>
       <div
         style={{
-          width: '100%',
-          height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: 72,
-          backgroundColor: brand.ink,
-          backgroundImage:
-            'radial-gradient(circle at 12% -10%, rgba(200, 255, 61, 0.16), transparent 36%), radial-gradient(circle at 92% 88%, rgba(228, 201, 160, 0.1), transparent 32%)',
-          color: brand.cream,
-          fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+          lineHeight: 1,
+          fontSize: 98,
+          fontWeight: 700,
+          letterSpacing: -5,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 72,
-              height: 72,
-              borderRadius: 16,
-              background: brand.cream,
-              color: brand.ink,
-              fontSize: 28,
-              fontWeight: 700,
-              letterSpacing: -1,
-            }}
-          >
-            AE
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              padding: '12px 20px',
-              borderRadius: 999,
-              background: brand.signal,
-              color: brand.ink,
-              fontSize: 22,
-              fontWeight: 700,
-            }}
-          >
-            {availability.status}
-          </div>
+        <div>{person.firstName}</div>
+        <div style={{ display: 'flex' }}>
+          {person.lastName}
+          <span style={{ color: brand.signal }}>.</span>
         </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 72,
-              fontWeight: 700,
-              letterSpacing: -3,
-              lineHeight: 1.02,
-            }}
-          >
-            {person.name}
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              marginTop: 16,
-              color: '#e4c9a0',
-              fontSize: 32,
-              fontWeight: 500,
-            }}
-          >
-            {person.role}
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              marginTop: 12,
-              color: brand.dim,
-              fontSize: 24,
-            }}
-          >
-            {person.locationNow} → {person.locationNext}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            color: brand.signal,
-            fontSize: 22,
-            letterSpacing: 0.5,
-          }}
-        >
-          <div style={{ display: 'flex' }}>JKU Linz · BSc Artificial Intelligence</div>
-          <div style={{ display: 'flex' }}>ijustseen.vercel.app</div>
+        <div style={{ color: brand.signal, fontSize: 40, marginTop: 24, letterSpacing: -1 }}>
+          {person.role}
         </div>
       </div>
-    ),
-    { ...size },
+      <div style={{ display: 'flex', alignItems: 'center', color: brand.dim, gap: 14 }}>
+        <div style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: brand.signal }} />
+        {availability.status} · {location} · BSc Artificial Intelligence at JKU
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          right: 78,
+          top: 158,
+          display: 'flex',
+          width: 315,
+          height: 315,
+          borderRadius: 160,
+          border: '1px solid #90a461',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: '#19220f',
+        }}
+      >
+        <Monogram width={160} color={brand.signal} />
+        <div
+          style={{
+            position: 'absolute',
+            width: 480,
+            height: 205,
+            borderRadius: '50%',
+            border: '2px solid #d5f29a',
+            transform: 'rotate(-24deg)',
+          }}
+        />
+      </div>
+    </div>,
+    size
   );
 }
