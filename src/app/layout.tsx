@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     'Levi9',
     'Regional App Challenge',
     'GDG Linz DevFest',
+    'Young AI Leaders',
   ],
   authors: [{ name: person.name, url: person.githubUrl }],
   creator: person.name,

@@ -34,7 +34,7 @@ export const hero = {
 export const seo = {
   title: 'Andrei Eroshenkov — Full-stack developer',
   description:
-    'Full-stack developer and AI student at JKU Linz, Austria. Explore my web and mobile projects, Levi9 internship, Regional App Challenge awards and GDG Linz DevFest volunteering.',
+    'Full-stack developer and AI student at JKU Linz, Austria. Explore my projects, Levi9 internship, awards and volunteering with Young AI Leaders at GDG Linz DevFest.',
 } as const;
 
 export interface ExperienceItem {
@@ -61,7 +61,7 @@ export const experience: ExperienceItem[] = [
       credit: 'Eduard Bizgu',
     },
     summary:
-      'I joined the Google Developer Groups volunteer team in Linz to help keep the conference sessions running smoothly.',
+      'I volunteered with Young AI Leaders to help keep the conference sessions running smoothly.',
   },
   {
     id: 'levi9',

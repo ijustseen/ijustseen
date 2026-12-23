@@ -21,7 +21,7 @@ I’m open to internships, working student positions and freelance projects in A
 
 ## Experience and community
 
-- **GDG Linz DevFest** · November 26, 2026 · I volunteered on the Rooms & Runners team. [Team photo](./public/devfest-linz-2026.jpg) by Eduard Bizgu.
+- **GDG Linz DevFest** · November 26, 2026 · I volunteered with **Young AI Leaders** on the Rooms & Runners team. [Team photo](./public/devfest-linz-2026.jpg) by Eduard Bizgu.
 - **Levi9** · July 2025 · I worked on a C# project with other interns and learned how our mentors planned work and reviewed code using Git.
 
 ## Tools I use

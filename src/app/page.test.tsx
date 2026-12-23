@@ -22,9 +22,10 @@ test('navigation and award links point to unique sections', () => {
   }
 });
 
-test('the DevFest entry shows the volunteer role, date and team photo', () => {
+test('the DevFest entry shows the volunteer group, role, date and team photo', () => {
   const entry = document.getElementById('devfest')!;
   expect(entry.textContent).toContain('GDG Linz DevFest');
+  expect(entry.textContent).toContain('Young AI Leaders');
   expect(entry.textContent).toContain('Rooms & Runners');
   expect(entry.textContent).toContain('Volunteering');
   expect(entry.querySelector('img')?.alt).toMatch(/volunteer team/i);
